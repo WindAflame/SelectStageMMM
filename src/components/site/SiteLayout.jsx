@@ -27,10 +27,10 @@ export default function SiteLayout({ children }) {
 
       <footer className="glass text-sm">
         <div className="mx-auto w-3/4 max-w-[1080px] py-5 leading-relaxed">
-          Projet de fan non affilié à Mega Man Maker ni à Capcom. Mega Man ainsi que les personnages et ressources
-          associés sont la propriété de Capcom. Mega Man Maker est un jeu de fans indépendant.
+          Fan project, not affiliated with Mega Man Maker or Capcom. Mega Man and all related characters and assets
+          are the property of Capcom. Mega Man Maker is an independent fan game.
         </div>
-        <div className="bg-white/[0.0625] py-3 text-white/80">Select Stage Wrapper — projet non commercial</div>
+        <div className="bg-white/[0.0625] py-3 text-white/80">Select Stage Wrapper — non-commercial project</div>
       </footer>
     </div>
   )

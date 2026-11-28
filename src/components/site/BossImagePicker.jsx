@@ -25,12 +25,12 @@ export default function BossImagePicker({ boss, onPick, onClose }) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Choisir l’image du boss"
+        aria-label="Choose the boss image"
         onClick={(e) => e.stopPropagation()}
         className="flex max-h-[90vh] w-full max-w-3xl flex-col bg-white text-left text-black shadow-2xl"
       >
         <div className="overflow-y-auto p-6">
-          <h2 className="mb-4 text-2xl font-light">Image du boss</h2>
+          <h2 className="mb-4 text-2xl font-light">Boss image</h2>
 
           <div role="tablist" className="mb-4 flex flex-wrap gap-1 border-b border-black/10">
             {CATALOG_GAMES.map((g) => (
@@ -62,7 +62,7 @@ export default function BossImagePicker({ boss, onPick, onClose }) {
           </div>
 
           <label className="mt-6 flex flex-col gap-1 text-sm text-black/60">
-            Ou une image personnalisée (URL d’un .png ou .gif)
+            Or a custom image (URL of a .png or .gif)
             <div className="flex gap-2">
               <input
                 className="flex-1 border-0 border-b border-black/30 bg-transparent py-2 text-black outline-none focus:border-mmm-lightblue focus:shadow-[0_1px_0_0_var(--color-mmm-lightblue)]"
@@ -70,7 +70,7 @@ export default function BossImagePicker({ boss, onPick, onClose }) {
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
               />
-              <SiteButton disabled={!validUrl} onClick={() => onPick({ image: url.trim() })}>Utiliser</SiteButton>
+              <SiteButton disabled={!validUrl} onClick={() => onPick({ image: url.trim() })}>Use</SiteButton>
             </div>
           </label>
 
@@ -79,10 +79,10 @@ export default function BossImagePicker({ boss, onPick, onClose }) {
 
         <div className="flex justify-between border-t border-black/10 px-6 py-3">
           <button type="button" onClick={() => onPick({ image: '' })} className="px-3 py-2 text-sm uppercase text-black/60 hover:bg-black/5">
-            Aucune image
+            No image
           </button>
           <button type="button" onClick={onClose} className="px-3 py-2 text-sm uppercase text-mmm-lightblue hover:bg-black/5">
-            Fermer
+            Close
           </button>
         </div>
       </div>

@@ -37,27 +37,27 @@ export default function Create() {
 
   return (
     <SiteLayout>
-      <h1 className="site-text-shadow mt-6 mb-8 text-4xl font-light">Créer un Select Stage</h1>
+      <h1 className="site-text-shadow mt-6 mb-8 text-4xl font-light">Create a Stage Select</h1>
 
       <form onSubmit={submit} className="glass mx-auto flex w-full max-w-3xl flex-col gap-6 p-6 text-left">
         <label className="flex flex-col text-sm text-white/70">
-          Titre du projet
+          Project title
           <input
             className="site-input text-base"
             value={project.title}
             onChange={(e) => setProject((p) => ({ ...p, title: e.target.value }))}
-            placeholder="Mon Mega Man 11½"
+            placeholder="My Mega Man 11½"
           />
         </label>
 
         <div className="flex flex-col gap-3">
-          <p className="text-sm tracking-wide text-white/70 uppercase">Fond du Select Stage</p>
+          <p className="text-sm tracking-wide text-white/70 uppercase">Stage select background</p>
           <ThemePicker value={project.theme} onChange={(theme) => setProject((p) => ({ ...p, theme }))} />
         </div>
 
         <div className="flex flex-col gap-3">
           <p className="text-sm tracking-wide text-white/70 uppercase">Boss</p>
-          <p className="-mt-2 text-xs text-white/50">Cliquez sur une image pour choisir un Robot Master de Mega Man Maker ou une image .png / .gif.</p>
+          <p className="-mt-2 text-xs text-white/50">Click a picture to choose a Mega Man Maker Robot Master or a .png / .gif image.</p>
           {project.bosses.map((boss, i) => (
             <fieldset key={i} className="grid grid-cols-[2rem_auto_1fr_9rem] items-center gap-4">
               <legend className="sr-only">Boss {i + 1}</legend>
@@ -66,8 +66,8 @@ export default function Create() {
                 <button
                   type="button"
                   onClick={() => setPickingFor(i)}
-                  title="Choisir l’image"
-                  aria-label={`Image boss ${i + 1}`}
+                  title="Choose image"
+                  aria-label={`Boss ${i + 1} image`}
                   className="z-depth-1 block size-14 bg-black/60 p-1 transition hover:brightness-125"
                 >
                   <BossImage boss={boss} className="size-full" />
@@ -75,8 +75,8 @@ export default function Create() {
                 {!boss.image && (
                   <input
                     type="color"
-                    aria-label={`Couleur boss ${i + 1} (portrait par défaut)`}
-                    title="Couleur du portrait par défaut"
+                    aria-label={`Boss ${i + 1} color (default portrait)`}
+                    title="Default portrait color"
                     value={boss.color}
                     onChange={(e) => updateBoss(i, 'color', e.target.value)}
                     className="absolute -right-2 -bottom-2 size-5 cursor-pointer border-0 bg-transparent p-0"
@@ -85,15 +85,15 @@ export default function Create() {
               </div>
               <input
                 className="site-input"
-                aria-label={`Nom boss ${i + 1}`}
-                placeholder={i === FINAL_INDEX ? 'Boss final (centre)' : `Nom du boss ${i + 1}`}
+                aria-label={`Boss ${i + 1} name`}
+                placeholder={i === FINAL_INDEX ? 'Final boss (center)' : `Boss ${i + 1} name`}
                 value={boss.name}
                 onChange={(e) => updateBoss(i, 'name', e.target.value)}
               />
               <input
                 className="site-input"
-                aria-label={`ID level boss ${i + 1}`}
-                placeholder="ID du level"
+                aria-label={`Boss ${i + 1} level ID`}
+                placeholder="Level ID"
                 inputMode="numeric"
                 value={boss.levelId}
                 onChange={(e) => updateBoss(i, 'levelId', e.target.value)}
@@ -109,8 +109,8 @@ export default function Create() {
         )}
 
         <div className="flex justify-between gap-2">
-          <SiteButton color="flat" onClick={() => navigate('/')}>Retour</SiteButton>
-          <SiteButton type="submit">Lancer le Select Stage</SiteButton>
+          <SiteButton color="flat" onClick={() => navigate('/')}>Back</SiteButton>
+          <SiteButton type="submit">Start the Stage Select</SiteButton>
         </div>
         <p className="text-xs text-white/40">{IMAGE_CREDIT}</p>
       </form>

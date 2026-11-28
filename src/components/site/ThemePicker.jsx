@@ -3,7 +3,7 @@ import { STAGE_THEMES, stageThemeStyle } from '../../lib/resources.js'
 /** Grid of select-screen themes (MM1 to MM11), each shown as a tiny 3x3 preview. */
 export default function ThemePicker({ value, onChange }) {
   return (
-    <div role="radiogroup" aria-label="Fond du Select Stage" className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+    <div role="radiogroup" aria-label="Stage select background" className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
       {STAGE_THEMES.map((theme) => {
         const selected = theme.id === value
         return (

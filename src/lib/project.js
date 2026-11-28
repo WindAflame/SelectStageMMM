@@ -23,7 +23,7 @@ export function emptyProject() {
 }
 
 export const DEMO_PROJECT = {
-  title: 'Démo POC',
+  title: 'POC Demo',
   theme: DEFAULT_THEME_ID,
   bosses: [
     { name: 'Cut Man', levelId: '100001', color: '#e40058', image: 'cut-man' },
@@ -54,12 +54,12 @@ function fromBase64Url(code) {
 export function validateProject(project) {
   const errors = []
   if (!project || !Array.isArray(project.bosses) || project.bosses.length !== BOSS_COUNT) {
-    return ['Le projet doit contenir exactement 9 boss.']
+    return ['A project must contain exactly 9 bosses.']
   }
   project.bosses.forEach((b, i) => {
-    if (!String(b.name ?? '').trim()) errors.push(`Boss ${i + 1} : nom manquant.`)
-    if (!/^\d+$/.test(String(b.levelId ?? '').trim())) errors.push(`Boss ${i + 1} : ID de level invalide (chiffres uniquement).`)
-    if (!isValidBossImage(b.image)) errors.push(`Boss ${i + 1} : URL d’image invalide (http(s)://… .png ou .gif).`)
+    if (!String(b.name ?? '').trim()) errors.push(`Boss ${i + 1}: missing name.`)
+    if (!/^\d+$/.test(String(b.levelId ?? '').trim())) errors.push(`Boss ${i + 1}: invalid level ID (digits only).`)
+    if (!isValidBossImage(b.image)) errors.push(`Boss ${i + 1}: invalid image URL (http(s)://… .png or .gif).`)
   })
   return errors
 }

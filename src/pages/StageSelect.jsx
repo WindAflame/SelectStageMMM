@@ -29,8 +29,8 @@ export default function StageSelect() {
   if (!project) {
     return (
       <div className="stage-bg flex min-h-screen flex-col items-center justify-center gap-6 p-4 text-center">
-        <p className="font-pixel text-sm text-mm-red">Projet introuvable ou invalide.</p>
-        <PixelButton onClick={() => navigate('/')}>← Retour</PixelButton>
+        <p className="font-pixel text-sm text-mm-red">Project not found or invalid.</p>
+        <PixelButton onClick={() => navigate('/')}>← Back</PixelButton>
       </div>
     )
   }
@@ -56,9 +56,9 @@ export default function StageSelect() {
   return (
     <div className="flex min-h-screen flex-col" style={stageThemeStyle(project.theme)}>
       <header className="flex flex-wrap items-center justify-between gap-3 p-4">
-        <PixelButton variant="ghost" onClick={() => navigate('/')}>← Retour</PixelButton>
+        <PixelButton variant="ghost" onClick={() => navigate('/')}>← Back</PixelButton>
         <div className="flex flex-wrap gap-3">
-          <PixelButton variant="ghost" onClick={share}>Partager</PixelButton>
+          <PixelButton variant="ghost" onClick={share}>Share</PixelButton>
           <PixelButton onClick={() => setModal({ type: 'enterPassword' })}>Password</PixelButton>
         </div>
       </header>
@@ -84,7 +84,7 @@ export default function StageSelect() {
           })}
         </div>
 
-        <p className="font-pixel text-[10px] text-white/70">{popcount(mask)}/8 boss battus</p>
+        <p className="font-pixel text-[10px] text-white/70">{popcount(mask)}/8 bosses defeated</p>
       </main>
 
       {project.bosses.some((b) => b.image) && (
@@ -110,16 +110,16 @@ export default function StageSelect() {
         />
       )}
       {modal?.type === 'victory' && (
-        <Modal title="FÉLICITATIONS !" onClose={close}>
+        <Modal title="CONGRATULATIONS!" onClose={close}>
           <p className="mb-5 text-center text-sm">
-            Vous avez vaincu {project.bosses[FINAL_INDEX].name} et terminé « {project.title || 'ce projet'} » !
+            You defeated {project.bosses[FINAL_INDEX].name} and cleared “{project.title || 'this project'}”!
           </p>
-          <PixelButton onClick={close} className="w-full">Continuer</PixelButton>
+          <PixelButton onClick={close} className="w-full">Continue</PixelButton>
         </Modal>
       )}
       {modal?.type === 'shared' && (
-        <Modal title="PARTAGER" onClose={close}>
-          <p className="mb-3 text-center text-xs text-white/70">Lien copié (sans la progression) :</p>
+        <Modal title="SHARE" onClose={close}>
+          <p className="mb-3 text-center text-xs text-white/70">Link copied (progress not included):</p>
           <p className="mb-5 break-all bg-black p-2 font-mono text-[10px]">{window.location.href}</p>
           <PixelButton onClick={close} className="w-full">OK</PixelButton>
         </Modal>

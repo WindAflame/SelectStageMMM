@@ -1,4 +1,4 @@
-// Boss images proposed in "Créer": Robot Masters available in Mega Man Maker, with artwork
+// Boss images proposed on the "Create" page: Robot Masters available in Mega Man Maker, with artwork
 // linked from the official Mega Man Maker wiki (not copied into this repo, (C) Capcom).
 // Regenerate the data with: node scripts/build-boss-catalog.mjs
 import catalog from '../data/bossCatalog.json'
@@ -12,7 +12,7 @@ export const CATALOG_GAMES = [
   { id: 'mm10', label: 'MM10' }, { id: 'mm11', label: 'MM11' }, { id: 'mmb', label: 'MM&B' },
 ]
 
-export const IMAGE_CREDIT = 'Illustrations : wiki Mega Man Maker — © Capcom'
+export const IMAGE_CREDIT = 'Artwork: Mega Man Maker wiki — © Capcom'
 
 export function getCatalogBoss(id) {
   return BOSS_CATALOG.find((b) => b.id === id) ?? null

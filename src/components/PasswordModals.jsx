@@ -10,11 +10,11 @@ export function PasswordDisplayModal({ lit, defeatedCount, onClose }) {
     <Modal title="PASSWORD" onClose={onClose}>
       <div className="flex flex-col items-center gap-4">
         <p className="text-center text-xs text-white/70">
-          {defeatedCount}/8 boss battus. Notez ce password pour reprendre plus tard.
+          {defeatedCount}/8 bosses defeated. Write down this password to continue later.
         </p>
         <PasswordGrid lit={lit} />
         <p className="font-pixel text-center text-[10px] text-mm-cyan">{labels}</p>
-        <PixelButton onClick={onClose} className="w-full">Continuer</PixelButton>
+        <PixelButton onClick={onClose} className="w-full">Continue</PixelButton>
       </div>
     </Modal>
   )
@@ -35,19 +35,19 @@ export function PasswordInputModal({ seed, onLoad, onClose }) {
 
   const submit = () => {
     const mask = decodePassword(lit, seed)
-    if (mask === null) setError('Password invalide pour ce projet.')
+    if (mask === null) setError('Invalid password for this project.')
     else onLoad(mask)
   }
 
   return (
-    <Modal title="ENTRER PASSWORD" onClose={onClose}>
+    <Modal title="ENTER PASSWORD" onClose={onClose}>
       <div className="flex flex-col items-center gap-4">
-        <p className="text-center text-xs text-white/70">Cliquez sur les cases pour placer les points (9 points).</p>
+        <p className="text-center text-xs text-white/70">Click the cells to place the dots (9 dots).</p>
         <PasswordGrid lit={lit} onToggle={toggle} />
         <p className="font-pixel h-4 text-[10px] text-mm-red">{error}</p>
         <div className="grid w-full grid-cols-2 gap-3">
-          <PixelButton variant="ghost" onClick={onClose}>Annuler</PixelButton>
-          <PixelButton onClick={submit} disabled={lit.size === 0}>Valider</PixelButton>
+          <PixelButton variant="ghost" onClick={onClose}>Cancel</PixelButton>
+          <PixelButton onClick={submit} disabled={lit.size === 0}>Confirm</PixelButton>
         </div>
       </div>
     </Modal>

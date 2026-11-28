@@ -11,17 +11,17 @@ export default function Load() {
 
   const load = () => {
     const code = extractProjectCode(input)
-    if (!decodeProject(code)) return setError('Code ou lien de projet invalide.')
+    if (!decodeProject(code)) return setError('Invalid project code or link.')
     navigate(`/select?p=${code}`)
   }
 
   return (
     <SiteLayout>
-      <h1 className="site-text-shadow mt-6 mb-8 text-4xl font-light">Charger un projet</h1>
+      <h1 className="site-text-shadow mt-6 mb-8 text-4xl font-light">Load a project</h1>
 
       <div className="glass mx-auto flex w-full max-w-xl flex-col gap-6 p-6 text-left">
         <label className="flex flex-col text-sm text-white/70">
-          Lien ou code du projet
+          Project link or code
           <textarea
             rows={3}
             className="site-input resize-none font-mono text-xs"
@@ -32,12 +32,12 @@ export default function Load() {
         </label>
         {error && <p className="text-sm text-mmm-orange">{error}</p>}
         <div className="flex flex-wrap justify-between gap-2">
-          <SiteButton color="flat" onClick={() => navigate('/')}>Retour</SiteButton>
+          <SiteButton color="flat" onClick={() => navigate('/')}>Back</SiteButton>
           <div className="flex flex-wrap gap-2">
             <SiteButton color="orange" onClick={() => navigate(`/select?p=${encodeProject(DEMO_PROJECT)}`)}>
-              Projet démo
+              Demo project
             </SiteButton>
-            <SiteButton onClick={load} disabled={!input.trim()}>Charger</SiteButton>
+            <SiteButton onClick={load} disabled={!input.trim()}>Load</SiteButton>
           </div>
         </div>
       </div>

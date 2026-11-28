@@ -21,7 +21,7 @@ export default function PasswordGrid({ lit, onToggle }) {
                 type="button"
                 disabled={!interactive}
                 onClick={() => onToggle?.(i)}
-                aria-label={`${cellLabel(i)}${on ? ' (activé)' : ''}`}
+                aria-label={`${cellLabel(i)}${on ? ' (on)' : ''}`}
                 aria-pressed={interactive ? on : undefined}
                 className={`flex size-10 items-center justify-center border-2 border-mm-cyan/60 bg-black ${interactive ? 'cursor-pointer hover:bg-white/10' : 'cursor-default'}`}
               >

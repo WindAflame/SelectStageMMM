@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Modal from './Modal.jsx'
 import PixelButton from './PixelButton.jsx'
-import { getBossPortrait } from '../lib/resources.js'
+import BossImage from './BossImage.jsx'
 import { copyLevelId, levelUrl } from '../lib/mmm.js'
 
 export default function BossModal({ boss, onLost, onWon, onCancel }) {
@@ -15,7 +15,7 @@ export default function BossModal({ boss, onLost, onWon, onCancel }) {
   return (
     <Modal title={boss.name.toUpperCase()} onClose={onCancel}>
       <div className="flex flex-col items-center gap-5">
-        <img src={getBossPortrait(boss)} alt="" className="image-pixelated pixel-frame size-24" />
+        <BossImage boss={boss} className="pixel-frame size-28 bg-black p-1" />
         <div className="text-center">
           <p className="text-xs text-white/60">ID du level</p>
           <p className="font-pixel mt-1 text-lg text-mm-cyan select-all">{boss.levelId}</p>

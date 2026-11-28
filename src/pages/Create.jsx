@@ -2,15 +2,31 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import SiteButton from '../components/site/SiteButton.jsx'
 import SiteLayout from '../components/site/SiteLayout.jsx'
+import ThemePicker from '../components/site/ThemePicker.jsx'
+import BossImagePicker from '../components/site/BossImagePicker.jsx'
+import BossImage from '../components/BossImage.jsx'
+import { IMAGE_CREDIT } from '../lib/bossCatalog.js'
 import { FINAL_INDEX, emptyProject, encodeProject, validateProject } from '../lib/project.js'
 
 export default function Create() {
   const navigate = useNavigate()
   const [project, setProject] = useState(emptyProject)
   const [errors, setErrors] = useState([])
+  const [pickingFor, setPickingFor] = useState(null)
 
   const updateBoss = (index, field, value) =>
     setProject((p) => ({ ...p, bosses: p.bosses.map((b, i) => (i === index ? { ...b, [field]: value } : b)) }))
+
+  // Picking a catalog boss also fills an empty name.
+  const pickImage = ({ image, name }) => {
+    setProject((p) => ({
+      ...p,
+      bosses: p.bosses.map((b, i) =>
+        i === pickingFor ? { ...b, image, name: name && !b.name.trim() ? name : b.name } : b,
+      ),
+    }))
+    setPickingFor(null)
+  }
 
   const submit = (e) => {
     e.preventDefault()
@@ -35,18 +51,38 @@ export default function Create() {
         </label>
 
         <div className="flex flex-col gap-3">
+          <p className="text-sm tracking-wide text-white/70 uppercase">Fond du Select Stage</p>
+          <ThemePicker value={project.theme} onChange={(theme) => setProject((p) => ({ ...p, theme }))} />
+        </div>
+
+        <div className="flex flex-col gap-3">
           <p className="text-sm tracking-wide text-white/70 uppercase">Boss</p>
+          <p className="-mt-2 text-xs text-white/50">Cliquez sur une image pour choisir un Robot Master de Mega Man Maker ou une image .png / .gif.</p>
           {project.bosses.map((boss, i) => (
             <fieldset key={i} className="grid grid-cols-[2rem_auto_1fr_9rem] items-center gap-4">
               <legend className="sr-only">Boss {i + 1}</legend>
               <span className="text-right text-sm text-white/60">{i === FINAL_INDEX ? '★' : i + 1}</span>
-              <input
-                type="color"
-                aria-label={`Couleur boss ${i + 1}`}
-                value={boss.color}
-                onChange={(e) => updateBoss(i, 'color', e.target.value)}
-                className="h-8 w-8 cursor-pointer border-0 bg-transparent p-0"
-              />
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setPickingFor(i)}
+                  title="Choisir l’image"
+                  aria-label={`Image boss ${i + 1}`}
+                  className="z-depth-1 block size-14 bg-black/60 p-1 transition hover:brightness-125"
+                >
+                  <BossImage boss={boss} className="size-full" />
+                </button>
+                {!boss.image && (
+                  <input
+                    type="color"
+                    aria-label={`Couleur boss ${i + 1} (portrait par défaut)`}
+                    title="Couleur du portrait par défaut"
+                    value={boss.color}
+                    onChange={(e) => updateBoss(i, 'color', e.target.value)}
+                    className="absolute -right-2 -bottom-2 size-5 cursor-pointer border-0 bg-transparent p-0"
+                  />
+                )}
+              </div>
               <input
                 className="site-input"
                 aria-label={`Nom boss ${i + 1}`}
@@ -76,7 +112,12 @@ export default function Create() {
           <SiteButton color="flat" onClick={() => navigate('/')}>Retour</SiteButton>
           <SiteButton type="submit">Lancer le Select Stage</SiteButton>
         </div>
+        <p className="text-xs text-white/40">{IMAGE_CREDIT}</p>
       </form>
+
+      {pickingFor !== null && (
+        <BossImagePicker boss={project.bosses[pickingFor]} onPick={pickImage} onClose={() => setPickingFor(null)} />
+      )}
     </SiteLayout>
   )
 }

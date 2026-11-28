@@ -1,3 +1,6 @@
+import { DEFAULT_THEME_ID, STAGE_THEMES } from './stageThemes.js'
+import { isValidBossImage } from './bossCatalog.js'
+
 // A "project" = a title + 9 bosses (8 robot masters + 1 final boss).
 // It is serialized into a URL-safe code so it can be shared via a link.
 
@@ -9,26 +12,29 @@ const PALETTE = ['#e40058', '#fc7460', '#fcd800', '#00a800', '#3cbcfc', '#6844fc
 export function emptyProject() {
   return {
     title: '',
+    theme: DEFAULT_THEME_ID,
     bosses: Array.from({ length: BOSS_COUNT }, (_, i) => ({
       name: '',
       levelId: '',
       color: PALETTE[i],
+      image: '',
     })),
   }
 }
 
 export const DEMO_PROJECT = {
   title: 'Démo POC',
+  theme: DEFAULT_THEME_ID,
   bosses: [
-    { name: 'Blaze Man', levelId: '100001', color: '#e40058' },
-    { name: 'Volt Man', levelId: '100002', color: '#fcd800' },
-    { name: 'Frost Man', levelId: '100003', color: '#3cbcfc' },
-    { name: 'Gale Man', levelId: '100004', color: '#00a800' },
-    { name: 'Rock Man', levelId: '100005', color: '#fc7460' },
-    { name: 'Shade Man', levelId: '100006', color: '#6844fc' },
-    { name: 'Tide Man', levelId: '100007', color: '#0058f8' },
-    { name: 'Gear Man', levelId: '100008', color: '#a0a0a0' },
-    { name: 'Dr. Final', levelId: '100009', color: '#d800cc' },
+    { name: 'Cut Man', levelId: '100001', color: '#e40058', image: 'cut-man' },
+    { name: 'Bubble Man', levelId: '100002', color: '#00a800', image: 'bubble-man' },
+    { name: 'Spark Man', levelId: '100003', color: '#fcd800', image: 'spark-man' },
+    { name: 'Ring Man', levelId: '100004', color: '#fc7460', image: 'ring-man' },
+    { name: 'Stone Man', levelId: '100005', color: '#a0a0a0', image: 'stone-man' },
+    { name: 'Wind Man', levelId: '100006', color: '#3cbcfc', image: 'wind-man' },
+    { name: 'Concrete Man', levelId: '100007', color: '#6844fc', image: 'concrete-man' },
+    { name: 'Blast Man', levelId: '100008', color: '#0058f8', image: 'blast-man' },
+    { name: 'Tengu Man', levelId: '100009', color: '#d800cc', image: 'tengu-man' },
   ],
 }
 
@@ -53,6 +59,7 @@ export function validateProject(project) {
   project.bosses.forEach((b, i) => {
     if (!String(b.name ?? '').trim()) errors.push(`Boss ${i + 1} : nom manquant.`)
     if (!/^\d+$/.test(String(b.levelId ?? '').trim())) errors.push(`Boss ${i + 1} : ID de level invalide (chiffres uniquement).`)
+    if (!isValidBossImage(b.image)) errors.push(`Boss ${i + 1} : URL d’image invalide (http(s)://… .png ou .gif).`)
   })
   return errors
 }
@@ -61,7 +68,8 @@ export function encodeProject(project) {
   const compact = {
     v: 1,
     t: project.title.trim(),
-    b: project.bosses.map((b) => [b.name.trim(), String(b.levelId).trim(), b.color]),
+    s: project.theme,
+    b: project.bosses.map((b) => [b.name.trim(), String(b.levelId).trim(), b.color, (b.image ?? '').trim()]),
   }
   return toBase64Url(JSON.stringify(compact))
 }
@@ -73,7 +81,8 @@ export function decodeProject(code) {
     if (raw?.v !== 1 || !Array.isArray(raw.b)) return null
     const project = {
       title: String(raw.t ?? ''),
-      bosses: raw.b.map(([name, levelId, color]) => ({ name, levelId, color })),
+      theme: STAGE_THEMES.some((t) => t.id === raw.s) ? raw.s : DEFAULT_THEME_ID,
+      bosses: raw.b.map(([name, levelId, color, image = '']) => ({ name, levelId, color, image })),
     }
     return validateProject(project).length === 0 ? project : null
   } catch {

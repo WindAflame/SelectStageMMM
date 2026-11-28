@@ -1,0 +1,380 @@
+[
+  {
+    "id": "cut-man",
+    "name": "Cut Man",
+    "game": "mm1",
+    "image": "https://wiki.megamanmaker.com/images/thumb/c/cb/CutMan.png/182px-CutMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Cut_Man"
+  },
+  {
+    "id": "guts-man",
+    "name": "Guts Man",
+    "game": "mm1",
+    "image": "https://wiki.megamanmaker.com/images/thumb/d/d5/GutsMan.png/220px-GutsMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Guts_Man"
+  },
+  {
+    "id": "ice-man",
+    "name": "Ice Man",
+    "game": "mm1",
+    "image": "https://wiki.megamanmaker.com/images/thumb/6/61/IceMan.png/239px-IceMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Ice_Man"
+  },
+  {
+    "id": "bomb-man",
+    "name": "Bomb Man",
+    "game": "mm1",
+    "image": "https://wiki.megamanmaker.com/images/thumb/2/24/BombMan.png/226px-BombMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Bomb_Man"
+  },
+  {
+    "id": "fire-man",
+    "name": "Fire Man",
+    "game": "mm1",
+    "image": "https://wiki.megamanmaker.com/images/thumb/a/a9/FireMan.png/204px-FireMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Fire_Man"
+  },
+  {
+    "id": "time-man",
+    "name": "Time Man",
+    "game": "mm1",
+    "image": "https://wiki.megamanmaker.com/images/thumb/b/be/TimeManAlt.png/240px-TimeManAlt.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Time_Man"
+  },
+  {
+    "id": "bubble-man",
+    "name": "Bubble Man",
+    "game": "mm2",
+    "image": "https://wiki.megamanmaker.com/images/thumb/0/03/BubbleMan.png/240px-BubbleMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Bubble_Man"
+  },
+  {
+    "id": "air-man",
+    "name": "Air Man",
+    "game": "mm2",
+    "image": "https://wiki.megamanmaker.com/images/thumb/3/30/AirMan.png/240px-AirMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Air_Man"
+  },
+  {
+    "id": "quick-man",
+    "name": "Quick Man",
+    "game": "mm2",
+    "image": "https://wiki.megamanmaker.com/images/thumb/2/23/QuickMan.png/206px-QuickMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Quick_Man"
+  },
+  {
+    "id": "wood-man",
+    "name": "Wood Man",
+    "game": "mm2",
+    "image": "https://wiki.megamanmaker.com/images/thumb/3/32/WoodMan.png/240px-WoodMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Wood_Man"
+  },
+  {
+    "id": "crash-man",
+    "name": "Crash Man",
+    "game": "mm2",
+    "image": "https://wiki.megamanmaker.com/images/thumb/d/dc/CrashMan.png/240px-CrashMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Crash_Man"
+  },
+  {
+    "id": "metal-man",
+    "name": "Metal Man",
+    "game": "mm2",
+    "image": "https://wiki.megamanmaker.com/images/thumb/1/19/MetalMan.png/231px-MetalMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Metal_Man"
+  },
+  {
+    "id": "spark-man",
+    "name": "Spark Man",
+    "game": "mm3",
+    "image": "https://wiki.megamanmaker.com/images/thumb/6/67/SparkMan.png/240px-SparkMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Spark_Man"
+  },
+  {
+    "id": "snake-man",
+    "name": "Snake Man",
+    "game": "mm3",
+    "image": "https://wiki.megamanmaker.com/images/thumb/f/fd/MM3SnakeMan.png/236px-MM3SnakeMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Snake_Man"
+  },
+  {
+    "id": "top-man",
+    "name": "Top Man",
+    "game": "mm3",
+    "image": "https://wiki.megamanmaker.com/images/thumb/b/bc/TopMan.png/218px-TopMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Top_Man"
+  },
+  {
+    "id": "shadow-man",
+    "name": "Shadow Man",
+    "game": "mm3",
+    "image": "https://wiki.megamanmaker.com/images/thumb/b/b6/MM3ShadowMan.png/240px-MM3ShadowMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Shadow_Man"
+  },
+  {
+    "id": "magnet-man",
+    "name": "Magnet Man",
+    "game": "mm3",
+    "image": "https://wiki.megamanmaker.com/images/thumb/d/d3/MagnetMan.png/240px-MagnetMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Magnet_Man"
+  },
+  {
+    "id": "hard-man",
+    "name": "Hard Man",
+    "game": "mm3",
+    "image": "https://wiki.megamanmaker.com/images/thumb/4/4d/HardMan.png/240px-HardMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Hard_Man"
+  },
+  {
+    "id": "ring-man",
+    "name": "Ring Man",
+    "game": "mm4",
+    "image": "https://wiki.megamanmaker.com/images/thumb/7/7f/RingMan.png/175px-RingMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Ring_Man"
+  },
+  {
+    "id": "skull-man",
+    "name": "Skull Man",
+    "game": "mm4",
+    "image": "https://wiki.megamanmaker.com/images/thumb/2/26/SkullMan.png/173px-SkullMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Skull_Man"
+  },
+  {
+    "id": "toad-man",
+    "name": "Toad Man",
+    "game": "mm4",
+    "image": "https://wiki.megamanmaker.com/images/thumb/4/42/ToadMan.png/240px-ToadMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Toad_Man"
+  },
+  {
+    "id": "pharaoh-man",
+    "name": "Pharaoh Man",
+    "game": "mm4",
+    "image": "https://wiki.megamanmaker.com/images/thumb/c/c7/PharaohMan.png/205px-PharaohMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Pharaoh_Man"
+  },
+  {
+    "id": "stone-man",
+    "name": "Stone Man",
+    "game": "mm5",
+    "image": "https://wiki.megamanmaker.com/images/thumb/f/f3/StoneMan.png/240px-StoneMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Stone_Man"
+  },
+  {
+    "id": "crystal-man",
+    "name": "Crystal Man",
+    "game": "mm5",
+    "image": "https://wiki.megamanmaker.com/images/thumb/4/4d/CrystalMan.png/230px-CrystalMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Crystal_Man"
+  },
+  {
+    "id": "napalm-man",
+    "name": "Napalm Man",
+    "game": "mm5",
+    "image": "https://wiki.megamanmaker.com/images/thumb/d/da/NapalmMan.png/240px-NapalmMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Napalm_Man"
+  },
+  {
+    "id": "charge-man",
+    "name": "Charge Man",
+    "game": "mm5",
+    "image": "https://wiki.megamanmaker.com/images/thumb/8/8a/ChargeMan.png/196px-ChargeMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Charge_Man"
+  },
+  {
+    "id": "wind-man",
+    "name": "Wind Man",
+    "game": "mm6",
+    "image": "https://wiki.megamanmaker.com/images/thumb/9/9d/WindMan.png/240px-WindMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Wind_Man"
+  },
+  {
+    "id": "flame-man",
+    "name": "Flame Man",
+    "game": "mm6",
+    "image": "https://wiki.megamanmaker.com/images/thumb/2/20/FlameMan.png/193px-FlameMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Flame_Man"
+  },
+  {
+    "id": "knight-man",
+    "name": "Knight Man",
+    "game": "mm6",
+    "image": "https://wiki.megamanmaker.com/images/thumb/5/5b/KnightMan.png/240px-KnightMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Knight_Man"
+  },
+  {
+    "id": "yamato-man",
+    "name": "Yamato Man",
+    "game": "mm6",
+    "image": "https://wiki.megamanmaker.com/images/thumb/c/c1/YamatoMan.png/240px-YamatoMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Yamato_Man"
+  },
+  {
+    "id": "plant-man",
+    "name": "Plant Man",
+    "game": "mm6",
+    "image": "https://wiki.megamanmaker.com/images/thumb/c/c6/PlantMan.png/160px-PlantMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Plant_Man"
+  },
+  {
+    "id": "spring-man",
+    "name": "Spring Man",
+    "game": "mm7",
+    "image": "https://wiki.megamanmaker.com/images/a/a3/SpringMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Spring_Man"
+  },
+  {
+    "id": "freeze-man",
+    "name": "Freeze Man",
+    "game": "mm7",
+    "image": "https://wiki.megamanmaker.com/images/thumb/e/e1/FreezeMan.png/500px-FreezeMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Freeze_Man"
+  },
+  {
+    "id": "shade-man",
+    "name": "Shade Man",
+    "game": "mm7",
+    "image": "https://wiki.megamanmaker.com/images/4/41/ShadeMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Shade_Man"
+  },
+  {
+    "id": "burst-man",
+    "name": "Burst Man",
+    "game": "mm7",
+    "image": "https://wiki.megamanmaker.com/images/thumb/0/08/BurstMan.png/500px-BurstMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Burst_Man"
+  },
+  {
+    "id": "grenade-man",
+    "name": "Grenade Man",
+    "game": "mm8",
+    "image": "https://wiki.megamanmaker.com/images/a/a4/GrenadeMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Grenade_Man"
+  },
+  {
+    "id": "astro-man",
+    "name": "Astro Man",
+    "game": "mm8",
+    "image": "https://wiki.megamanmaker.com/images/thumb/9/91/AstroMan.png/240px-AstroMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Astro_Man"
+  },
+  {
+    "id": "tengu-man",
+    "name": "Tengu Man",
+    "game": "mm8",
+    "image": "https://wiki.megamanmaker.com/images/thumb/9/99/TenguManMMB.png/175px-TenguManMMB.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Tengu_Man"
+  },
+  {
+    "id": "concrete-man",
+    "name": "Concrete Man",
+    "game": "mm9",
+    "image": "https://wiki.megamanmaker.com/images/thumb/7/73/ConcreteMan.png/500px-ConcreteMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Concrete_Man"
+  },
+  {
+    "id": "jewel-man",
+    "name": "Jewel Man",
+    "game": "mm9",
+    "image": "https://wiki.megamanmaker.com/images/thumb/9/90/JewelMan.png/500px-JewelMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Jewel_Man"
+  },
+  {
+    "id": "hornet-man",
+    "name": "Hornet Man",
+    "game": "mm9",
+    "image": "https://wiki.megamanmaker.com/images/thumb/3/3d/HornetMan.png/500px-HornetMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Hornet_Man"
+  },
+  {
+    "id": "galaxy-man",
+    "name": "Galaxy Man",
+    "game": "mm9",
+    "image": "https://wiki.megamanmaker.com/images/b/b7/GalaxyMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Galaxy_Man"
+  },
+  {
+    "id": "splash-woman",
+    "name": "Splash Woman",
+    "game": "mm9",
+    "image": "https://wiki.megamanmaker.com/images/thumb/e/ed/SplashWoman.png/500px-SplashWoman.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Splash_Woman"
+  },
+  {
+    "id": "tornado-man",
+    "name": "Tornado Man",
+    "game": "mm9",
+    "image": "https://wiki.megamanmaker.com/images/thumb/8/8c/TornadoMan.png/500px-TornadoMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Tornado_Man"
+  },
+  {
+    "id": "sheep-man",
+    "name": "Sheep Man",
+    "game": "mm10",
+    "image": "https://wiki.megamanmaker.com/images/thumb/b/bd/SheepMan.png/500px-SheepMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Sheep_Man"
+  },
+  {
+    "id": "pump-man",
+    "name": "Pump Man",
+    "game": "mm10",
+    "image": "https://wiki.megamanmaker.com/images/thumb/e/ec/PumpMan.png/500px-PumpMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Pump_Man"
+  },
+  {
+    "id": "strike-man",
+    "name": "Strike Man",
+    "game": "mm10",
+    "image": "https://wiki.megamanmaker.com/images/thumb/d/d3/StrikeMan.png/500px-StrikeMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Strike_Man"
+  },
+  {
+    "id": "nitro-man",
+    "name": "Nitro Man",
+    "game": "mm10",
+    "image": "https://wiki.megamanmaker.com/images/0/09/NitroMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Nitro_Man"
+  },
+  {
+    "id": "blast-man",
+    "name": "Blast Man",
+    "game": "mm11",
+    "image": "https://wiki.megamanmaker.com/images/thumb/2/2f/BlastMan.png/500px-BlastMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Blast_Man"
+  },
+  {
+    "id": "bounce-man",
+    "name": "Bounce Man",
+    "game": "mm11",
+    "image": "https://wiki.megamanmaker.com/images/thumb/6/6a/BounceMan.png/500px-BounceMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Bounce_Man"
+  },
+  {
+    "id": "fuse-man",
+    "name": "Fuse Man",
+    "game": "mm11",
+    "image": "https://wiki.megamanmaker.com/images/thumb/7/78/FuseMan.png/500px-FuseMan.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Fuse_Man"
+  },
+  {
+    "id": "cold-man",
+    "name": "Cold Man",
+    "game": "mmb",
+    "image": "https://wiki.megamanmaker.com/images/thumb/c/c6/Coldman.png/500px-Coldman.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Cold_Man"
+  },
+  {
+    "id": "burner-man",
+    "name": "Burner Man",
+    "game": "mmb",
+    "image": "https://wiki.megamanmaker.com/images/thumb/b/b3/Burnerman.png/500px-Burnerman.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Burner_Man"
+  },
+  {
+    "id": "pirate-man",
+    "name": "Pirate Man",
+    "game": "mmb",
+    "image": "https://wiki.megamanmaker.com/images/thumb/7/79/Pirateman.png/500px-Pirateman.png",
+    "source": "https://wiki.megamanmaker.com/index.php/Pirate_Man"
+  }
+]

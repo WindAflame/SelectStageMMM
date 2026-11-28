@@ -34,3 +34,26 @@ describe('project code', () => {
     expect(decodeProject('not-a-code')).toBeNull()
   })
 })
+
+describe('project theme', () => {
+  it('keeps the chosen theme and falls back to the default for old/unknown codes', () => {
+    expect(decodeProject(encodeProject({ ...DEMO_PROJECT, theme: 'mm11' })).theme).toBe('mm11')
+    expect(decodeProject(encodeProject({ ...DEMO_PROJECT, theme: 'mm99' })).theme).toBe('mm2')
+  })
+})
+
+describe('boss images', () => {
+  it('round-trips catalog ids and custom URLs, and rejects bad values', () => {
+    const bosses = DEMO_PROJECT.bosses.map((b, i) => (i === 0 ? { ...b, image: 'https://example.com/boss.gif' } : b))
+    const decoded = decodeProject(encodeProject({ ...DEMO_PROJECT, bosses }))
+    expect(decoded.bosses[0].image).toBe('https://example.com/boss.gif')
+    expect(decoded.bosses[1].image).toBe('bubble-man')
+    const bad = DEMO_PROJECT.bosses.map((b, i) => (i === 0 ? { ...b, image: 'javascript:alert(1)' } : b))
+    expect(decodeProject(encodeProject({ ...DEMO_PROJECT, bosses: bad }))).toBeNull()
+  })
+
+  it('every demo boss image exists in the catalog', async () => {
+    const { getCatalogBoss } = await import('./bossCatalog.js')
+    for (const b of DEMO_PROJECT.bosses) expect(getCatalogBoss(b.image)).not.toBeNull()
+  })
+})

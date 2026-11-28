@@ -1,4 +1,5 @@
-import { getBossPortrait, getLockedPortrait } from '../lib/resources.js'
+import BossImage from './BossImage.jsx'
+import { getLockedPortrait } from '../lib/resources.js'
 
 export default function BossTile({ boss, defeated, locked, onClick }) {
   return (
@@ -12,11 +13,11 @@ export default function BossTile({ boss, defeated, locked, onClick }) {
       <div
         className={`pixel-frame relative aspect-square w-full max-w-36 overflow-hidden bg-black transition-transform ${locked ? '' : 'group-hover:scale-105 group-focus-visible:scale-105'}`}
       >
-        <img
-          src={locked ? getLockedPortrait() : getBossPortrait(boss)}
-          alt=""
-          className={`image-pixelated size-full ${locked ? 'grayscale' : ''} ${defeated ? 'opacity-30' : ''}`}
-        />
+        {locked ? (
+          <img src={getLockedPortrait()} alt="" className="image-pixelated size-full grayscale" />
+        ) : (
+          <BossImage boss={boss} className={`size-full p-1 ${defeated ? 'opacity-30' : ''}`} />
+        )}
         {!locked && (
           <span className="pointer-events-none absolute inset-0 border-4 border-mm-yellow opacity-0 group-hover:animate-pulse group-hover:opacity-100 group-focus-visible:opacity-100" />
         )}

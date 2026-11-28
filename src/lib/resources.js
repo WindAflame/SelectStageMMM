@@ -5,6 +5,8 @@
 // (boss mugshots, stage-select backgrounds, frames). Keep the same signatures so
 // components don't need to change.
 
+import { getCatalogBoss } from './bossCatalog.js'
+
 function svgDataUri(svg) {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
 }
@@ -20,8 +22,17 @@ function initials(name) {
     .toUpperCase() || '?'
 }
 
-/** Mock boss portrait: a pixel-ish helmet in the boss color with its initials. */
+/**
+ * Boss portrait URL: catalog artwork (MMM wiki), a custom png/gif URL, or the generated mock.
+ * TODO: switch catalog entries to MMM in-game resources when available.
+ */
 export function getBossPortrait(boss) {
+  if (boss.image) return getCatalogBoss(boss.image)?.image ?? boss.image
+  return getMockPortrait(boss)
+}
+
+/** Mock boss portrait: a pixel-ish helmet in the boss color with its initials. */
+export function getMockPortrait(boss) {
   const c = boss.color || '#a0a0a0'
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
     <rect width="32" height="32" fill="#000"/>
@@ -46,7 +57,5 @@ export function getLockedPortrait() {
   return svgDataUri(svg)
 }
 
-/** CSS class for the select-stage background (mock stripes, see index.css). */
-export function getStageBackgroundClass() {
-  return 'stage-bg'
-}
+// Select-screen backgrounds: see stageThemes.js (one theme per game, MM1 to MM11).
+export { STAGE_THEMES, getStageTheme, stageThemeStyle } from './stageThemes.js'

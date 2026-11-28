@@ -7,7 +7,8 @@ import { PasswordDisplayModal, PasswordInputModal } from '../components/Password
 import PixelButton from '../components/PixelButton.jsx'
 import { ALL_DEFEATED, encodePassword, projectSeed } from '../lib/password.js'
 import { FINAL_INDEX, decodeProject } from '../lib/project.js'
-import { getStageBackgroundClass } from '../lib/resources.js'
+import { stageThemeStyle } from '../lib/resources.js'
+import { IMAGE_CREDIT } from '../lib/bossCatalog.js'
 
 // 3x3 layout: robot masters around, final boss (index 8) in the center.
 const GRID_ORDER = [0, 1, 2, 3, FINAL_INDEX, 4, 5, 6, 7]
@@ -53,7 +54,7 @@ export default function StageSelect() {
   }
 
   return (
-    <div className={`${getStageBackgroundClass()} flex min-h-screen flex-col`}>
+    <div className="flex min-h-screen flex-col" style={stageThemeStyle(project.theme)}>
       <header className="flex flex-wrap items-center justify-between gap-3 p-4">
         <PixelButton variant="ghost" onClick={() => navigate('/')}>← Retour</PixelButton>
         <div className="flex flex-wrap gap-3">
@@ -85,6 +86,10 @@ export default function StageSelect() {
 
         <p className="font-pixel text-[10px] text-white/70">{popcount(mask)}/8 boss battus</p>
       </main>
+
+      {project.bosses.some((b) => b.image) && (
+        <p className="pb-3 text-center text-[10px] text-white/40">{IMAGE_CREDIT}</p>
+      )}
 
       {modal?.type === 'boss' && (
         <BossModal
